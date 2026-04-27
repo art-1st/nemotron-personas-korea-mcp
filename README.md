@@ -11,23 +11,20 @@ uv sync --extra dev
 uv run pytest -q
 ```
 
-The dataset parquet (220 MB, not tracked in git) can live anywhere. Resolution order:
+The dataset parquet (220 MB, not tracked in git) lives outside the repo — recommended location: `~/dev/datasets/nemotron-kr/personas.parquet`. Resolution order:
 
-1. `--parquet /abs/path/personas.parquet` (CLI flag)
+1. `--parquet /abs/path/personas.parquet` (CLI flag, recommended)
 2. `$NEMOTRON_KR_PARQUET` (environment variable)
-3. `./data/personas.parquet` (bundled default)
+3. `./data/personas.parquet` (bundled fallback if you keep a copy in-tree)
 
 ## Run
 
 ```bash
-# explicit path (recommended for shared/system-wide installs)
-uv run nemotron-kr-mcp --parquet ~/datasets/nemotron-personas-korea/personas.parquet
+# explicit path (recommended)
+uv run nemotron-kr-mcp --parquet ~/dev/datasets/nemotron-kr/personas.parquet
 
 # or use the env var
-NEMOTRON_KR_PARQUET=~/datasets/.../personas.parquet uv run nemotron-kr-mcp
-
-# or rely on ./data/personas.parquet
-uv run nemotron-kr-mcp
+NEMOTRON_KR_PARQUET=~/dev/datasets/nemotron-kr/personas.parquet uv run nemotron-kr-mcp
 ```
 
 Speaks MCP over stdio.
@@ -42,9 +39,9 @@ Add to `~/.claude/settings.json` (or project `.claude/settings.json`):
     "nemotron-kr": {
       "command": "uv",
       "args": [
-        "--directory", "/Users/yoonhwan/dev/datasets/nemotron-kr",
+        "--directory", "/Users/yoonhwan/mcp/nemotron-personas-korea-mcp",
         "run", "nemotron-kr-mcp",
-        "--parquet", "/Users/yoonhwan/datasets/nemotron-personas-korea/personas.parquet"
+        "--parquet", "/Users/yoonhwan/dev/datasets/nemotron-kr/personas.parquet"
       ]
     }
   }
