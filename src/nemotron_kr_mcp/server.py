@@ -160,8 +160,16 @@ def _make_handlers(ds: Dataset) -> dict[str, Callable[..., Any]]:
     }
 
 
-def build_server(dataset: Dataset | None = None) -> Server:
+def build_server(
+    dataset: Dataset | None = None,
+    *,
+    parquet_path: str | None = None,
+) -> Server:
     """Wire all tools onto a Server instance and return it.
+
+    Pass either a pre-built ``dataset`` (tests) or a ``parquet_path`` (CLI). If
+    both are omitted, ``Dataset()`` falls back to ``$NEMOTRON_KR_PARQUET`` then
+    the bundled ``./data/personas.parquet``.
 
     The returned Server has the standard MCP request_handlers populated so it
     can be handed directly to ``server.run(read, write, ...)``.  The handler
@@ -169,7 +177,9 @@ def build_server(dataset: Dataset | None = None) -> Server:
     by tool name) so integration tests can call them without going through the
     protocol envelope.
     """
-    ds = dataset or Dataset()
+    if dataset is not None and parquet_path is not None:
+        raise ValueError("pass either `dataset` or `parquet_path`, not both")
+    ds = dataset or Dataset(parquet_path=parquet_path)
     server = Server("nemotron-kr-mcp")
 
     handlers = _make_handlers(ds)
@@ -190,10 +200,12 @@ def build_server(dataset: Dataset | None = None) -> Server:
     return server
 
 
-def run() -> None:
+def run(parquet_path: str | None = None) -> None:
     """Entry point: start the MCP stdio server with all tools registered."""
     logging.basicConfig(level=logging.INFO)
-    server = build_server()
+    server = build_server(parquet_path=parquet_path)
+    if parquet_path:
+        log.info("loaded parquet from --parquet: %s", parquet_path)
 
     async def _serve() -> None:
         async with stdio_server() as (read, write):

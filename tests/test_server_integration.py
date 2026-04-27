@@ -24,6 +24,19 @@ from mcp.types import (
 from nemotron_kr_mcp.server import TOOL_SPECS, build_server
 
 
+def test_build_server_accepts_parquet_path(fixture_parquet):
+    server = build_server(parquet_path=str(fixture_parquet))
+    # Sanity: the server bound to the fixture parquet should report 5 rows.
+    import asyncio, json
+    out = asyncio.run(server._tool_handlers["dataset_summary"]())
+    assert json.loads(out[0].text)["row_count"] == 5
+
+
+def test_build_server_rejects_both_dataset_and_parquet_path(fixture_dataset, fixture_parquet):
+    with pytest.raises(ValueError, match="not both"):
+        build_server(dataset=fixture_dataset, parquet_path=str(fixture_parquet))
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

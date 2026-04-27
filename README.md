@@ -11,11 +11,22 @@ uv sync --extra dev
 uv run pytest -q
 ```
 
-The dataset parquet is expected at `./data/personas.parquet` (220 MB, not tracked in git). Override with `NEMOTRON_KR_PARQUET=/abs/path.parquet`.
+The dataset parquet (220 MB, not tracked in git) can live anywhere. Resolution order:
+
+1. `--parquet /abs/path/personas.parquet` (CLI flag)
+2. `$NEMOTRON_KR_PARQUET` (environment variable)
+3. `./data/personas.parquet` (bundled default)
 
 ## Run
 
 ```bash
+# explicit path (recommended for shared/system-wide installs)
+uv run nemotron-kr-mcp --parquet ~/datasets/nemotron-personas-korea/personas.parquet
+
+# or use the env var
+NEMOTRON_KR_PARQUET=~/datasets/.../personas.parquet uv run nemotron-kr-mcp
+
+# or rely on ./data/personas.parquet
 uv run nemotron-kr-mcp
 ```
 
@@ -30,11 +41,17 @@ Add to `~/.claude/settings.json` (or project `.claude/settings.json`):
   "mcpServers": {
     "nemotron-kr": {
       "command": "uv",
-      "args": ["--directory", "/Users/yoonhwan/dev/datasets/nemotron-kr", "run", "nemotron-kr-mcp"]
+      "args": [
+        "--directory", "/Users/yoonhwan/dev/datasets/nemotron-kr",
+        "run", "nemotron-kr-mcp",
+        "--parquet", "/Users/yoonhwan/datasets/nemotron-personas-korea/personas.parquet"
+      ]
     }
   }
 }
 ```
+
+The `--parquet` arg keeps the dataset out of the repo so the MCP server can be installed from anywhere while pointing at a shared/cached parquet location.
 
 Install the bundled skill so Claude Code knows when to invoke the server:
 
