@@ -1661,7 +1661,7 @@ Add to `~/.claude/settings.json` (or project `.claude/settings.json`):
   "mcpServers": {
     "nemotron-kr": {
       "command": "uv",
-      "args": ["--directory", "/Users/yoonhwan/dev/datasets/nemotron-kr", "run", "nemotron-kr-mcp"]
+      "args": ["--directory", "/path/to/nemotron-personas-korea-mcp", "run", "nemotron-kr-mcp"]
     }
   }
 }

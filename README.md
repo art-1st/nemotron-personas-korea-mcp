@@ -39,9 +39,9 @@ stdio 위에서 MCP 프로토콜로 통신합니다.
     "nemotron-kr": {
       "command": "uv",
       "args": [
-        "--directory", "/Users/yoonhwan/mcp/nemotron-personas-korea-mcp",
+        "--directory", "/path/to/nemotron-personas-korea-mcp",
         "run", "nemotron-kr-mcp",
-        "--parquet", "/Users/yoonhwan/dev/datasets/nemotron-kr/personas.parquet"
+        "--parquet", "/path/to/datasets/nemotron-kr/personas.parquet"
       ]
     }
   }
@@ -73,6 +73,6 @@ ln -s "$(pwd)/skill/nemotron-kr" ~/.claude/skills/nemotron-kr
 
 호출 단위로 재정의하려면 Python 에서 `budget=CostBudget(...)` 을 넘기면 됩니다. LLM 이 스스로 안전벨트를 풀지 못하도록 MCP 표면에는 노출하지 않습니다.
 
-## 라이선스
+## License
 
-코드: MIT. 데이터셋: CC BY 4.0 © NVIDIA.
+Code: MIT. Dataset: CC BY 4.0 © NVIDIA.
